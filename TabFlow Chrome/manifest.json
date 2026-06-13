@@ -1,0 +1,65 @@
+{
+  "manifest_version": 3,
+  "name": "TabFlow - Save Tabs to Markdown",
+  "version": "0.7.0",
+  "description": "One-click save all your open tabs to a clean Markdown file with AI-powered classification",
+  "author": "houjiale",
+  "homepage_url": "https://github.com/houjiale/tabflow",
+
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "tabflow@houjiale.dev",
+      "strict_min_version": "115.0"
+    }
+  },
+
+  "permissions": [
+    "tabs",
+    "tabGroups",
+    "storage"
+  ],
+
+  "background": {
+    "service_worker": "background.js"
+  },
+
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "TabFlow",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+
+  "commands": {
+    "_execute_action": {
+      "suggested_key": {
+        "default": "Alt+T",
+        "mac": "Alt+T"
+      },
+      "description": "Open TabFlow"
+    },
+    "save-tabs": {
+      "suggested_key": {
+        "default": "Alt+S",
+        "mac": "Alt+S"
+      },
+      "description": "Save tabs to Markdown"
+    },
+    "copy-tabs": {
+      "suggested_key": {
+        "default": "Alt+C",
+        "mac": "Alt+C"
+      },
+      "description": "Copy tabs to clipboard"
+    }
+  }
+}

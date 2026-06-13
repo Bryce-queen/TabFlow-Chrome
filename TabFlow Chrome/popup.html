@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TabFlow</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <img src="icons/icon48.png" width="32" height="32" alt="TabFlow">
+      <h1>TabFlow</h1>
+      <button id="btn-theme" class="theme-toggle" data-i18n-title="switch_to_dark">🌙</button>
+    </div>
+
+    <div class="window-selector">
+      <select id="window-select">
+        <option value="current" data-i18n="current_window">Loading windows...</option>
+      </select>
+    </div>
+
+    <div class="tab-count">
+      <div class="number" id="tab-count">—</div>
+      <div class="label" id="tab-label" data-i18n="open_tabs_this_window">open tabs in this window</div>
+    </div>
+
+    <div class="mode-toggle">
+      <button id="btn-mode-classic" class="mode-btn mode-btn-active" data-i18n="classic_mode">
+        📋 Classic
+      </button>
+      <button id="btn-mode-classify" class="mode-btn" data-i18n="smart_groups_mode">
+        🤖 Smart Groups
+      </button>
+    </div>
+
+    <div id="category-preview" class="category-preview" style="display:none"></div>
+
+    <div class="actions">
+      <button class="btn btn-primary" id="btn-save" data-i18n="save_to_markdown">
+        📥 Save to Markdown
+      </button>
+      <button class="btn btn-secondary" id="btn-copy" data-i18n="copy">
+        📋 Copy
+      </button>
+    </div>
+
+    <div class="advanced-actions">
+      <button class="btn btn-tertiary" id="btn-session-export" data-i18n="full_session_export">
+        📦 Full Session Export
+      </button>
+      <button class="btn btn-tertiary" id="btn-session-import" data-i18n="restore_session">
+        ♻️ Restore Session
+      </button>
+    </div>
+
+    <div class="footer">
+      <span id="version"></span>
+      <span class="shortcuts-hint" data-i18n="shortcuts_hint">Ctrl+S: Save | Ctrl+C: Copy</span>
+    </div>
+  </div>
+
+  <!-- History Section -->
+  <div id="history-section" class="history-section" style="display:none">
+    <div class="history-search">
+      <input type="text" id="history-search-input" data-i18n-placeholder="search_history" placeholder="Search history..." class="search-input">
+    </div>
+    <div class="history-header">
+      <span class="history-title" data-i18n="recent_exports">📜 Recent Exports</span>
+      <div class="history-actions-header">
+        <button id="btn-import-history" class="history-action-btn" data-i18n-title="import">📂 Import</button>
+        <button id="btn-export-history" class="history-action-btn" data-i18n-title="export">📤 Export</button>
+        <button id="btn-settings" class="history-action-btn" data-i18n-title="settings">⚙️</button>
+        <button id="btn-clear-history" class="history-clear-btn" data-i18n="clear_all">Clear All</button>
+      </div>
+    </div>
+    <div id="history-list"></div>
+  </div>
+
+  <!-- Settings Modal -->
+  <div id="settings-modal" class="modal" style="display:none">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2 data-i18n="settings">⚙️ Settings</h2>
+        <button id="btn-close-settings" class="modal-close">×</button>
+      </div>
+      <div class="modal-body">
+        <div class="settings-section">
+          <h3 data-i18n="markdown_template">📝 Markdown Template</h3>
+          <p class="help-text" data-i18n="template_help">Use variables: {title}, {timestamp}, {tables}, {version}, {tab_count}</p>
+          <textarea id="template-editor" class="template-textarea" rows="8" placeholder="Enter your custom template..."></textarea>
+          <div class="template-actions">
+            <button id="btn-save-template" class="btn btn-primary btn-small" data-i18n="save_template">Save Template</button>
+            <button id="btn-reset-template" class="btn btn-secondary btn-small" data-i18n="reset_template">Reset to Default</button>
+          </div>
+        </div>
+        <div class="settings-section">
+          <h3 data-i18n="theme">🎨 Theme</h3>
+          <select id="theme-select" class="settings-select">
+            <option value="dark" data-i18n="dark">🌙 Dark</option>
+            <option value="light" data-i18n="light">☀️ Light</option>
+            <option value="auto" data-i18n="auto">🔄 Auto (follow system)</option>
+          </select>
+        </div>
+        <div class="settings-section">
+          <h3 data-i18n="language">🌐 Language</h3>
+          <select id="language-select" class="settings-select">
+            <option value="en">English</option>
+            <option value="zh-CN">简体中文</option>
+          </select>
+        </div>
+        <div class="settings-section">
+          <h3 data-i18n="usage_statistics">📊 Usage Statistics</h3>
+          <div id="stats-display" class="stats-display">
+            <div class="stat-row"><span class="stat-label" data-i18n="total_exports">Total exports</span><span class="stat-value" id="stat-total">0</span></div>
+            <div class="stat-row"><span class="stat-label" data-i18n="total_tabs_saved">Total tabs saved</span><span class="stat-value" id="stat-tabs">0</span></div>
+            <div class="stat-row"><span class="stat-label" data-i18n="avg_tabs_per_export">Avg tabs/export</span><span class="stat-value" id="stat-avg">0</span></div>
+            <div class="stat-row"><span class="stat-label" data-i18n="avg_exports_per_day">Avg exports/day</span><span class="stat-value" id="stat-daily">0</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Hidden file input for import -->
+  <input type="file" id="file-import" accept=".json" style="display:none">
+
+  <!-- Toast notification container -->
+  <div id="toast-container" class="toast-container"></div>
+
+  <!-- Load browser compatibility layer FIRST -->
+  <script src="browser-api.js"></script>
+  <script src="analytics.js"></script>
+  <script src="ai-classifier.js"></script>
+  <script src="history.js"></script>
+  <script src="utils.js"></script>
+  <script src="i18n.js"></script>
+  <script src="templates.js"></script>
+  <script src="stats.js"></script>
+  <script src="popup-theme.js"></script>
+  <script src="popup-state.js"></script>
+  <script src="popup-render.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>
