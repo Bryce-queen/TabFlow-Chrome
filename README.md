@@ -9,17 +9,17 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/houjiale/tabflow/releases">
+  <a href="https://github.com/Bryce-queen/TabFlow-Chrome/releases">
     <img src="https://img.shields.io/badge/version-0.7.0-blue.svg" alt="Version">
   </a>
   <img src="https://img.shields.io/badge/Manifest-V3-orange.svg" alt="Manifest V3">
-  <a href="https://github.com/houjiale/tabflow">
+  <a href="https://github.com/Bryce-queen/TabFlow-Chrome">
     <img src="https://img.shields.io/badge/Chrome-88%2B-green.svg" alt="Chrome">
   </a>
-  <a href="https://github.com/houjiale/tabflow">
+  <a href="https://github.com/Bryce-queen/TabFlow-Chrome">
     <img src="https://img.shields.io/badge/Edge-88%2B-blue.svg" alt="Edge">
   </a>
-  <a href="https://github.com/houjiale/tabflow">
+  <a href="https://github.com/Bryce-queen/TabFlow-Chrome">
     <img src="https://img.shields.io/badge/Firefox-115%2B-orange.svg" alt="Firefox">
   </a>
   <img src="https://img.shields.io/badge/license-MIT-yellow.svg" alt="License">
@@ -61,7 +61,7 @@
 
 ### Chrome / Edge
 
-1. 下载最新的 [Release](https://github.com/houjiale/tabflow/releases) 或克隆本仓库
+1. 下载最新的 [Release](https://github.com/Bryce-queen/TabFlow-Chrome/releases) 或克隆本仓库
 2. 打开浏览器，进入扩展管理页面：
    - Chrome：地址栏输入 `chrome://extensions/`
    - Edge：地址栏输入 `edge://extensions/`
@@ -72,7 +72,7 @@
 
 ### Firefox
 
-1. 下载最新的 [Release](https://github.com/houjiale/tabflow/releases) 或克隆本仓库
+1. 下载最新的 [Release](https://github.com/Bryce-queen/TabFlow-Chrome/releases) 或克隆本仓库
 2. 打开 Firefox，地址栏输入 `about:debugging#/runtime/this-firefox`
 3. 点击 **临时载入附加组件**
 4. 选择本项目中的 `manifest.json` 文件
@@ -272,7 +272,7 @@ chmod +x check.sh
 
 1. 克隆仓库：
    ```bash
-   git clone https://github.com/houjiale/tabflow.git
+   git clone https://github.com/Bryce-queen/TabFlow-Chrome.git
    ```
 2. 按照上述安装方法加载为**未打包扩展**
 3. 修改代码后，在扩展管理页面点击 **刷新** 按钮即可生效
@@ -352,6 +352,6 @@ MIT License
 
 ## 👤 作者
 
-**houjiale**
+**Bryce-queen**
 
-- GitHub: [https://github.com/houjiale/tabflow](https://github.com/houjiale/tabflow)
+- GitHub: [https://github.com/Bryce-queen/TabFlow-Chrome](https://github.com/Bryce-queen/TabFlow-Chrome)
